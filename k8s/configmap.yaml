@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: podinfo-config
+  namespace: dev
+
+data:
+  PODINFO_UI_COLOR: "#00571c"
+  PODINFO_UI_MESSAGE: "Hi, it`s custom text!"
+  PODINFO_CACHE_SERVER: "tcp://redis-service:6379"

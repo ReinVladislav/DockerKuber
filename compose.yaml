@@ -1,0 +1,27 @@
+services:
+
+  podinfo:
+    image: stefanprodan/podinfo:6.9.4
+    container_name: podinfo
+    ports:
+      - 8080:9898
+    environment:
+      PODINFO_CACHE_SERVER: "tcp://redis:6379"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis_for_podinfo
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  redis-data:
